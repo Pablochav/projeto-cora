@@ -1,0 +1,487 @@
+/* ============================================
+   PROJETO CORA — app do festival The Town
+   Gerado a partir do design no Figma
+   ============================================ */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --azul-escuro: #121f53;
+  --roxo: #980ef7;
+  --lilas: #c97dfb;
+  --cinza-item: #d9d9d9;
+  --azul-destaque: #839cff;
+  --cinza-claro: #f9f9f9;
+  --sombra: 0 4px 4px rgba(0, 0, 0, 0.25);
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  font-family: 'Inter', Arial, Helvetica, sans-serif;
+  background: #e8e8e8;
+  display: flex;
+  justify-content: center;
+}
+
+/* ---- moldura do app: sempre ocupa 100% da altura da tela ---- */
+.celular {
+  position: relative;
+  width: 100%;
+  max-width: 393px;
+  height: 100%;
+  /* dvh = altura realmente visível no celular (desconta a barra do navegador) */
+  height: 100dvh;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+@media (max-width: 430px) {
+  .celular {
+    max-width: none;
+  }
+}
+
+.conteudo {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+/* conteúdo sem rolagem própria (telas com lista interna) */
+.conteudo.travado {
+  overflow: hidden;
+}
+
+/* ---- título da seção com linhas ---- */
+.titulo-secao {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 22px 21px 0 21px;
+  flex-shrink: 0;
+}
+
+.titulo-secao::before,
+.titulo-secao::after {
+  content: '';
+  flex: 1;
+  border-top: 1px solid #000;
+}
+
+.titulo-secao span {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+/* ---- botão voltar (seta) ---- */
+.botao-voltar {
+  position: absolute;
+  top: 18px;
+  left: 21px;
+  width: 39px;
+  height: 39px;
+  z-index: 5;
+}
+
+.botao-voltar img {
+  width: 100%;
+  height: 100%;
+}
+
+/* ---- barra de navegação inferior ---- */
+.menu-inferior {
+  position: sticky;
+  bottom: 0;
+  flex-shrink: 0;
+  height: 80px;
+  background: var(--lilas);
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+}
+
+.menu-inferior a {
+  width: 35px;
+  height: 35px;
+  display: block;
+}
+
+.menu-inferior img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* ---- listas (carrossel) ---- */
+.lista {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 0 21px 16px 21px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.item-lista {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+  min-height: 72px;
+  background: var(--cinza-item);
+  border-radius: 15px;
+  padding: 0 18px 0 20px;
+  border: none;
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: 700;
+  color: #000;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.item-lista.selecionado {
+  background: var(--azul-destaque);
+}
+
+.item-lista img {
+  width: 35px;
+  height: 35px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+/* ============================================
+   TELA INICIAL (abertura)
+   ============================================ */
+.abertura {
+  display: block;
+  position: relative;
+  height: 100%;
+}
+
+.abertura .fundo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.abertura .logo {
+  position: absolute;
+  top: 130px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 220px;
+}
+
+.abertura .toque {
+  position: absolute;
+  bottom: 60px;
+  width: 100%;
+  text-align: center;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  animation: piscar 1.6s infinite;
+}
+
+@keyframes piscar {
+  50% { opacity: 0.35; }
+}
+
+/* ============================================
+   LOGIN
+   ============================================ */
+.celular.login {
+  background: linear-gradient(to bottom, var(--azul-escuro) 0%, var(--roxo) 100%);
+}
+
+.login-conteudo {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 0 37px 30px 37px;
+  color: #fff;
+}
+
+.login-conteudo .logo {
+  display: block;
+  width: 220px;
+  margin: 76px auto 0 auto;
+}
+
+.login-conteudo h1 {
+  text-align: center;
+  font-size: 24px;
+  font-weight: 700;
+  margin: 23px 0 30px 0;
+}
+
+.campo {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 60px;
+  background: #fff;
+  border: 1px solid #000;
+  border-radius: 8px;
+  box-shadow: var(--sombra);
+  margin-bottom: 9px;
+  padding: 0 20px;
+  font-family: inherit;
+  font-size: 18px;
+  font-weight: 700;
+  color: #343434;
+  outline: none;
+}
+
+.campo::placeholder {
+  color: #343434;
+}
+
+.botao-branco {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 60px;
+  background: #fff;
+  border: 1px solid #000;
+  border-radius: 8px;
+  box-shadow: var(--sombra);
+  margin-top: 25px;
+  font-family: inherit;
+  font-size: 18px;
+  font-weight: 700;
+  color: #000;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.esqueci-senha {
+  display: block;
+  text-align: center;
+  margin-top: 22px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #fff;
+  text-decoration: none;
+}
+
+.divisor {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 32px 0 26px 0;
+}
+
+.divisor::before,
+.divisor::after {
+  content: '';
+  flex: 1;
+  border-top: 1px solid #fff;
+}
+
+.divisor span {
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.botao-social {
+  font-size: 17px;
+  margin-top: 0;
+  margin-bottom: 17px;
+}
+
+/* ============================================
+   HOME (mapa + locais)
+   ============================================ */
+.quadro-mapa {
+  position: relative;
+  margin: 9px 21px 16px 21px;
+  flex-shrink: 0;
+}
+
+.quadro-mapa .mapa {
+  display: block;
+  width: 100%;
+  border-radius: 10px;
+}
+
+.quadro-mapa .marcador {
+  position: absolute;
+  width: 26px;
+  transform: translate(-50%, -100%);
+  display: none;
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.4));
+}
+
+/* ============================================
+   PERFIL
+   ============================================ */
+.cartao {
+  background: var(--cinza-claro);
+  border-radius: 10px;
+  box-shadow: var(--sombra);
+  margin: 9px 21px 20px 21px;
+  flex-shrink: 0;
+}
+
+.cartao-perfil {
+  text-align: center;
+  padding: 20px 0 24px 0;
+}
+
+.foto-perfil-moldura {
+  position: relative;
+  width: 145px;
+  margin: 0 auto;
+}
+
+.foto-perfil-moldura .foto {
+  width: 145px;
+  height: 144px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+}
+
+.foto-perfil-moldura .badge-camera {
+  position: absolute;
+  right: 4px;
+  bottom: 12px;
+  width: 28px;
+  height: 28px;
+  background: #fff url('../img/camera.svg') center / 18px 16px no-repeat;
+  border-radius: 50%;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.cartao-perfil .nome {
+  font-size: 17px;
+  font-weight: 700;
+  margin-top: 8px;
+}
+
+.botao-azul {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--azul-escuro);
+  border: none;
+  border-radius: 10px;
+  font-family: inherit;
+  font-weight: 700;
+  color: #fff;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.botao-editar {
+  width: 104px;
+  height: 35px;
+  font-size: 11px;
+  margin-top: 12px;
+}
+
+/* ============================================
+   EDITAR PERFIL
+   ============================================ */
+.cartao-editar {
+  padding: 20px 11px 28px 11px;
+  text-align: center;
+}
+
+.cartao-editar label {
+  display: block;
+  text-align: left;
+  font-size: 15px;
+  font-weight: 700;
+  margin: 16px 0 7px 0;
+}
+
+.cartao-editar input {
+  width: 100%;
+  height: 45px;
+  background: var(--cinza-item);
+  border: none;
+  border-radius: 8px;
+  padding: 0 14px;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  color: #343434;
+  outline: none;
+}
+
+.botao-confirmar {
+  width: 179px;
+  height: 60px;
+  font-size: 16px;
+  margin-top: 28px;
+}
+
+/* ============================================
+   DISPOSITIVO (óculos)
+   ============================================ */
+.cartao-dispositivo {
+  background: #fdfdfd;
+  text-align: center;
+  padding-bottom: 18px;
+  overflow: hidden;
+}
+
+.cartao-dispositivo .foto-oculos {
+  display: block;
+  width: 100%;
+  height: 185px;
+  object-fit: cover;
+  border-radius: 10px 10px 0 0;
+}
+
+.cartao-dispositivo h1 {
+  font-size: 18px;
+  font-weight: 700;
+  margin-top: 14px;
+}
+
+.cartao-dispositivo .status {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 18px;
+  font-weight: 700;
+  margin-top: 6px;
+}
+
+.cartao-dispositivo .status img {
+  width: 22px;
+  height: 22px;
+}
+
+.cartao-dispositivo .bateria {
+  width: 36px;
+  margin-top: 6px;
+}

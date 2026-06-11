@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dispositivo — Projeto Cora</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="celular">
+    <div class="conteudo">
+      <div class="titulo-secao"><span>Dispositivo</span></div>
+
+      <section class="cartao cartao-dispositivo">
+        <img class="foto-oculos" src="img/oculos.png" alt="Óculos Lumina Chroma">
+        <h1>LUMINA CHROMA</h1>
+        <p class="status">CONECTADO <img src="img/bluetooth.png" alt="Bluetooth"></p>
+        <img class="bateria" src="img/bateria.png" alt="Bateria">
+      </section>
+
+      <div class="lista">
+        <button class="item-lista" onclick="alert('Tela de alarmes em breve!')">
+          <span>Alarmes</span>
+          <img src="img/icone-alarme.png" alt="">
+        </button>
+        <button class="item-lista" onclick="alert('Procurando seus óculos... 👓')">
+          <span>Procurar Óculos</span>
+          <img src="img/icone-lupa.png" alt="">
+        </button>
+        <button class="item-lista" onclick="alert('Versão de Hardware: 2.1.0')">
+          <span>Versão de Hardware</span>
+          <img src="img/icone-chip.png" alt="">
+        </button>
+        <button class="item-lista" onclick="if (confirm('Tem certeza que deseja restaurar para o padrão de fábrica?')) alert('Óculos restaurados!')">
+          <span>Restaurar para padrão fábrica</span>
+          <img src="img/icone-restaurar.png" alt="">
+        </button>
+        <button class="item-lista" onclick="if (confirm('Deseja desconectar os óculos?')) alert('Óculos desconectados.')">
+          <span>Desconectar</span>
+          <img src="img/icone-desconectar.png" alt="">
+        </button>
+        <button class="item-lista" onclick="alert('Tela de notificações em breve!')">
+          <span>Notificação</span>
+          <img src="img/icone-alarme.png" alt="">
+        </button>
+      </div>
+    </div>
+
+    <nav class="menu-inferior">
+      <a href="home.html" title="Mapa"><img src="img/nav-mapa.png" alt="Mapa"></a>
+      <a href="dispositivo.html" title="Dispositivo"><img src="img/nav-oculos-ativo.png" alt="Dispositivo"></a>
+      <a href="perfil.html" title="Perfil"><img src="img/nav-perfil.png" alt="Perfil"></a>
+    </nav>
+  </div>
+</body>
+</html>

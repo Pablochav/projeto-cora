@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home — Projeto Cora</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="celular">
+    <a class="botao-voltar" id="voltar" href="#" style="display: none" title="Voltar">
+      <img src="img/voltar.svg" alt="Voltar">
+    </a>
+
+    <div class="conteudo travado">
+      <div class="titulo-secao"><span id="titulo">Home</span></div>
+
+      <div class="quadro-mapa">
+        <img class="mapa" src="img/mapa.png" alt="Mapa do festival">
+        <img class="marcador" id="marcador" src="img/marcador.svg" alt="Local selecionado">
+      </div>
+
+      <div class="lista" id="lista"></div>
+    </div>
+
+    <nav class="menu-inferior">
+      <a href="home.html" title="Mapa"><img src="img/nav-mapa-ativo.png" alt="Mapa"></a>
+      <a href="dispositivo.html" title="Dispositivo"><img src="img/nav-oculos.png" alt="Dispositivo"></a>
+      <a href="perfil.html" title="Perfil"><img src="img/nav-perfil.png" alt="Perfil"></a>
+    </nav>
+  </div>
+
+  <script>
+    // Locais do festival: nome, ícone e posição do marcador no mapa (em %)
+    var locais = [
+      { nome: 'Palco Skyline',              icone: 'icone-palco.png',       x: 47.8, y: 8 },
+      { nome: 'Palco The One',              icone: 'icone-palco.png',       x: 59,   y: 64 },
+      { nome: 'Palco São Paulo Square',     icone: 'icone-palco.png',       x: 14.5, y: 40 },
+      { nome: 'Palco Factory',              icone: 'icone-palco.png',       x: 25,   y: 67 },
+      { nome: 'Palco Quebrada',             icone: 'icone-palco.png',       x: 32,   y: 36 },
+      { nome: 'Palco The Tower Experience', icone: 'icone-palco.png',       x: 76,   y: 32 },
+      { nome: 'Roda Gigante',               icone: 'icone-atracao.png',     x: 45,   y: 34 },
+      { nome: 'Tirolesa',                   icone: 'icone-atracao.png',     x: 24,   y: 82 },
+      { nome: 'Megadrop',                   icone: 'icone-atracao.png',     x: 61,   y: 27 },
+      { nome: 'Montanha-Russa',             icone: 'icone-atracao.png',     x: 82,   y: 63 },
+      { nome: 'Discovery',                  icone: 'icone-atracao.png',     x: 48,   y: 49 },
+      { nome: 'Pórtico',                    icone: 'icone-atracao.png',     x: 55,   y: 92 },
+      { nome: 'Market Square',              icone: 'icone-loja.png',        x: 66,   y: 50 },
+      { nome: 'Loja de Produtos Oficiais',  icone: 'icone-loja.png',        x: 36,   y: 57 },
+      { nome: 'VIP',                        icone: 'icone-loja.png',        x: 85,   y: 42 },
+      { nome: 'Lounge Club',                icone: 'icone-loja.png',        x: 16,   y: 57 },
+      { nome: 'Banheiros',                  icone: 'icone-banheiro.png',    x: 41,   y: 71 },
+      { nome: 'Ambulatório',                icone: 'icone-ambulatorio.png', x: 70,   y: 71 },
+      { nome: 'Saída de Emergência',        icone: 'icone-saida.png',       x: 89,   y: 87 }
+    ];
+
+    var lista = document.getElementById('lista');
+    var titulo = document.getElementById('titulo');
+    var marcador = document.getElementById('marcador');
+    var voltar = document.getElementById('voltar');
+
+    locais.forEach(function (local) {
+      var botao = document.createElement('button');
+      botao.className = 'item-lista';
+      botao.innerHTML = '<span>' + local.nome + '</span><img src="img/' + local.icone + '" alt="">';
+      botao.addEventListener('click', function () {
+        selecionar(local, botao);
+      });
+      lista.appendChild(botao);
+    });
+
+    function selecionar(local, botao) {
+      document.querySelectorAll('.item-lista').forEach(function (b) {
+        b.classList.remove('selecionado');
+      });
+      botao.classList.add('selecionado');
+      titulo.textContent = local.nome;
+      marcador.style.left = local.x + '%';
+      marcador.style.top = local.y + '%';
+      marcador.style.display = 'block';
+      voltar.style.display = 'block';
+    }
+
+    voltar.addEventListener('click', function (evento) {
+      evento.preventDefault();
+      document.querySelectorAll('.item-lista').forEach(function (b) {
+        b.classList.remove('selecionado');
+      });
+      titulo.textContent = 'Home';
+      marcador.style.display = 'none';
+      voltar.style.display = 'none';
+    });
+  </script>
+</body>
+</html>

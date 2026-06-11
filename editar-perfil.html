@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Editar Perfil — Projeto Cora</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="celular">
+    <a class="botao-voltar" href="perfil.html" title="Voltar">
+      <img src="img/voltar.svg" alt="Voltar">
+    </a>
+
+    <div class="conteudo">
+      <div class="titulo-secao"><span>Editar Perfil</span></div>
+
+      <section class="cartao cartao-editar">
+        <div class="foto-perfil-moldura">
+          <img class="foto" src="img/foto-perfil.png" alt="Foto de perfil">
+          <span class="badge-camera" title="Trocar foto"></span>
+        </div>
+
+        <form action="perfil.html">
+          <label for="nome">Nome</label>
+          <input id="nome" type="text" value="João Paulo da Silva">
+
+          <label for="email">Email</label>
+          <input id="email" type="email" value="jp.silva@gmail.com">
+
+          <label for="senha">Senha</label>
+          <input id="senha" type="password" value="1234567890123">
+
+          <label for="telefone">Número de telefone</label>
+          <input id="telefone" type="tel" value="+55 11 9999-9999">
+
+          <button class="botao-azul botao-confirmar" type="submit">Confirmar</button>
+        </form>
+      </section>
+    </div>
+
+    <nav class="menu-inferior">
+      <a href="home.html" title="Mapa"><img src="img/nav-mapa.png" alt="Mapa"></a>
+      <a href="dispositivo.html" title="Dispositivo"><img src="img/nav-oculos.png" alt="Dispositivo"></a>
+      <a href="perfil.html" title="Perfil"><img src="img/nav-perfil-ativo.png" alt="Perfil"></a>
+    </nav>
+  </div>
+</body>
+</html>
